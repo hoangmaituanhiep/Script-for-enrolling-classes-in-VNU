@@ -20,7 +20,7 @@ def fetch_and_print_courses(session):
     print(f"\n================ [{current_time}] ĐANG QUÉT MÔN MỞ ĐĂNG KÝ ================")
     
     try:
-        response = session.post(COURSES_URL, timeout=10)
+        response = session.post(COURSES_URL, timeout=20)
         response.encoding = 'utf-8'
         
         soup = BeautifulSoup(response.text, 'html.parser')
@@ -65,5 +65,5 @@ if __name__ == '__main__':
         if not success:
             break
             
-        print("\n [INFO] Chờ 10 giây quét lại...")
+        print("\n [INFO] Chờ 20 giây quét lại...")
         time.sleep(10)
